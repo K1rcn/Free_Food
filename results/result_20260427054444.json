@@ -1,0 +1,66 @@
+{
+  "scenario": "scenario_12.json",
+  "results": {
+    "timestamp": "2026-04-27T05:44:44.718407",
+    "algorithm": "HillClimb",
+    "total_meals": 8,
+    "total_cost_pkr": 1600.0,
+    "avg_wait_mins_all": 85.00008207583397,
+    "avg_wait_mins_served": 85.00008207583397,
+    "wastage_pct": 7.183841001339171,
+    "distance_km": 55.67459173966273,
+    "nodes_expanded": 3,
+    "time_sec": 0.0,
+    "served": [
+      "C1",
+      "C2"
+    ],
+    "unserved": [],
+    "log": [
+      {
+        "recipient": "C1",
+        "served": true,
+        "meals": 3,
+        "wait_mins": 86.5118876094941
+      },
+      {
+        "recipient": "C2",
+        "served": true,
+        "meals": 5,
+        "wait_mins": 83.48827654217386
+      }
+    ],
+    "route_coords": [
+      [
+        73.0479,
+        33.6844
+      ],
+      [
+        33.7,
+        73.05
+      ],
+      [
+        33.6844,
+        73.0479
+      ]
+    ],
+    "served_locations": [
+      {
+        "id": "C2",
+        "lat": 73.05,
+        "lon": 33.7,
+        "served": true,
+        "meals": 5,
+        "wait_mins": 83.48827654217386
+      },
+      {
+        "id": "C1",
+        "lat": 73.0479,
+        "lon": 33.6844,
+        "served": true,
+        "meals": 3,
+        "wait_mins": 86.5118876094941
+      }
+    ]
+  }
+}

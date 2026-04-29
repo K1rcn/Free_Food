@@ -1,0 +1,503 @@
+{
+  "scenario": "scenario_4.json",
+  "results": {
+    "timestamp": "2026-04-28T14:11:05.669053",
+    "algorithm": "AStar",
+    "total_meals": 97,
+    "total_cost_pkr": 19400.0,
+    "avg_wait_mins_all": 131.7603719387761,
+    "avg_wait_mins_served": 131.7603719387761,
+    "wastage_pct": 12.217310451727508,
+    "distance_km": 98.82170382590037,
+    "nodes_expanded": 0,
+    "time_sec": 0.0017898082733154297,
+    "served": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+    ],
+    "unserved": [],
+    "log": [
+      {
+        "recipient": 0,
+        "served": true,
+        "meals": 4,
+        "wait_mins": 33.94112549695428
+      },
+      {
+        "recipient": 1,
+        "served": true,
+        "meals": 4,
+        "wait_mins": 38.441125496954285
+      },
+      {
+        "recipient": 2,
+        "served": true,
+        "meals": 3,
+        "wait_mins": 45.941125496954285
+      },
+      {
+        "recipient": 3,
+        "served": true,
+        "meals": 5,
+        "wait_mins": 57.687553339222234
+      },
+      {
+        "recipient": 4,
+        "served": true,
+        "meals": 5,
+        "wait_mins": 67.39575727172162
+      },
+      {
+        "recipient": 5,
+        "served": true,
+        "meals": 3,
+        "wait_mins": 76.5804157101481
+      },
+      {
+        "recipient": 6,
+        "served": true,
+        "meals": 4,
+        "wait_mins": 87.0804157101481
+      },
+      {
+        "recipient": 7,
+        "served": true,
+        "meals": 2,
+        "wait_mins": 96.2650741485746
+      },
+      {
+        "recipient": 8,
+        "served": true,
+        "meals": 6,
+        "wait_mins": 104.00849063882717
+      },
+      {
+        "recipient": 9,
+        "served": true,
+        "meals": 4,
+        "wait_mins": 113.71669457132654
+      },
+      {
+        "recipient": 10,
+        "served": true,
+        "meals": 4,
+        "wait_mins": 122.90135300975304
+      },
+      {
+        "recipient": 11,
+        "served": true,
+        "meals": 3,
+        "wait_mins": 133.9791002204548
+      },
+      {
+        "recipient": 12,
+        "served": true,
+        "meals": 3,
+        "wait_mins": 138.47910022045477
+      },
+      {
+        "recipient": 13,
+        "served": true,
+        "meals": 5,
+        "wait_mins": 143.6004205640144
+      },
+      {
+        "recipient": 14,
+        "served": true,
+        "meals": 4,
+        "wait_mins": 151.34383705426694
+      },
+      {
+        "recipient": 15,
+        "served": true,
+        "meals": 3,
+        "wait_mins": 155.84383705426694
+      },
+      {
+        "recipient": 16,
+        "served": true,
+        "meals": 5,
+        "wait_mins": 161.8438370542669
+      },
+      {
+        "recipient": 17,
+        "served": true,
+        "meals": 3,
+        "wait_mins": 164.84383705426688
+      },
+      {
+        "recipient": 18,
+        "served": true,
+        "meals": 6,
+        "wait_mins": 175.49236632465607
+      },
+      {
+        "recipient": 19,
+        "served": true,
+        "meals": 4,
+        "wait_mins": 188.09705268080535
+      },
+      {
+        "recipient": 20,
+        "served": true,
+        "meals": 3,
+        "wait_mins": 194.451154647055
+      },
+      {
+        "recipient": 21,
+        "served": true,
+        "meals": 2,
+        "wait_mins": 200.80525661330466
+      },
+      {
+        "recipient": 22,
+        "served": true,
+        "meals": 6,
+        "wait_mins": 205.9265769568643
+      },
+      {
+        "recipient": 23,
+        "served": true,
+        "meals": 4,
+        "wait_mins": 215.11123539529078
+      },
+      {
+        "recipient": 24,
+        "served": true,
+        "meals": 2,
+        "wait_mins": 220.2325557388504
+      }
+    ],
+    "route_coords": [
+      [
+        0,
+        0
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        16,
+        17
+      ],
+      [
+        16,
+        20
+      ],
+      [
+        19,
+        15
+      ],
+      [
+        15,
+        17
+      ],
+      [
+        19,
+        18
+      ],
+      [
+        15,
+        15
+      ],
+      [
+        19,
+        16
+      ],
+      [
+        16,
+        17
+      ],
+      [
+        20,
+        19
+      ],
+      [
+        19,
+        15
+      ],
+      [
+        17,
+        20
+      ],
+      [
+        17,
+        19
+      ],
+      [
+        16,
+        18
+      ],
+      [
+        19,
+        17
+      ],
+      [
+        19,
+        18
+      ],
+      [
+        19,
+        20
+      ],
+      [
+        19,
+        20
+      ],
+      [
+        20,
+        15
+      ],
+      [
+        15,
+        19
+      ],
+      [
+        16,
+        17
+      ],
+      [
+        17,
+        15
+      ],
+      [
+        18,
+        16
+      ],
+      [
+        19,
+        20
+      ],
+      [
+        20,
+        19
+      ]
+    ],
+    "served_locations": [
+      {
+        "id": 0,
+        "lat": 16,
+        "lon": 16,
+        "served": true,
+        "meals": 4,
+        "wait_mins": 33.94112549695428
+      },
+      {
+        "id": 1,
+        "lat": 17,
+        "lon": 16,
+        "served": true,
+        "meals": 4,
+        "wait_mins": 38.441125496954285
+      },
+      {
+        "id": 2,
+        "lat": 20,
+        "lon": 16,
+        "served": true,
+        "meals": 3,
+        "wait_mins": 45.941125496954285
+      },
+      {
+        "id": 3,
+        "lat": 15,
+        "lon": 19,
+        "served": true,
+        "meals": 5,
+        "wait_mins": 57.687553339222234
+      },
+      {
+        "id": 4,
+        "lat": 17,
+        "lon": 15,
+        "served": true,
+        "meals": 5,
+        "wait_mins": 67.39575727172162
+      },
+      {
+        "id": 5,
+        "lat": 18,
+        "lon": 19,
+        "served": true,
+        "meals": 3,
+        "wait_mins": 76.5804157101481
+      },
+      {
+        "id": 6,
+        "lat": 15,
+        "lon": 15,
+        "served": true,
+        "meals": 4,
+        "wait_mins": 87.0804157101481
+      },
+      {
+        "id": 7,
+        "lat": 16,
+        "lon": 19,
+        "served": true,
+        "meals": 2,
+        "wait_mins": 96.2650741485746
+      },
+      {
+        "id": 8,
+        "lat": 17,
+        "lon": 16,
+        "served": true,
+        "meals": 6,
+        "wait_mins": 104.00849063882717
+      },
+      {
+        "id": 9,
+        "lat": 19,
+        "lon": 20,
+        "served": true,
+        "meals": 4,
+        "wait_mins": 113.71669457132654
+      },
+      {
+        "id": 10,
+        "lat": 15,
+        "lon": 19,
+        "served": true,
+        "meals": 4,
+        "wait_mins": 122.90135300975304
+      },
+      {
+        "id": 11,
+        "lat": 20,
+        "lon": 17,
+        "served": true,
+        "meals": 3,
+        "wait_mins": 133.9791002204548
+      },
+      {
+        "id": 12,
+        "lat": 19,
+        "lon": 17,
+        "served": true,
+        "meals": 3,
+        "wait_mins": 138.47910022045477
+      },
+      {
+        "id": 13,
+        "lat": 18,
+        "lon": 16,
+        "served": true,
+        "meals": 5,
+        "wait_mins": 143.6004205640144
+      },
+      {
+        "id": 14,
+        "lat": 17,
+        "lon": 19,
+        "served": true,
+        "meals": 4,
+        "wait_mins": 151.34383705426694
+      },
+      {
+        "id": 15,
+        "lat": 18,
+        "lon": 19,
+        "served": true,
+        "meals": 3,
+        "wait_mins": 155.84383705426694
+      },
+      {
+        "id": 16,
+        "lat": 20,
+        "lon": 19,
+        "served": true,
+        "meals": 5,
+        "wait_mins": 161.8438370542669
+      },
+      {
+        "id": 17,
+        "lat": 20,
+        "lon": 19,
+        "served": true,
+        "meals": 3,
+        "wait_mins": 164.84383705426688
+      },
+      {
+        "id": 18,
+        "lat": 15,
+        "lon": 20,
+        "served": true,
+        "meals": 6,
+        "wait_mins": 175.49236632465607
+      },
+      {
+        "id": 19,
+        "lat": 19,
+        "lon": 15,
+        "served": true,
+        "meals": 4,
+        "wait_mins": 188.09705268080535
+      },
+      {
+        "id": 20,
+        "lat": 17,
+        "lon": 16,
+        "served": true,
+        "meals": 3,
+        "wait_mins": 194.451154647055
+      },
+      {
+        "id": 21,
+        "lat": 15,
+        "lon": 17,
+        "served": true,
+        "meals": 2,
+        "wait_mins": 200.80525661330466
+      },
+      {
+        "id": 22,
+        "lat": 16,
+        "lon": 18,
+        "served": true,
+        "meals": 6,
+        "wait_mins": 205.9265769568643
+      },
+      {
+        "id": 23,
+        "lat": 20,
+        "lon": 19,
+        "served": true,
+        "meals": 4,
+        "wait_mins": 215.11123539529078
+      },
+      {
+        "id": 24,
+        "lat": 19,
+        "lon": 20,
+        "served": true,
+        "meals": 2,
+        "wait_mins": 220.2325557388504
+      }
+    ]
+  }
+}

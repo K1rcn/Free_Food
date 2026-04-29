@@ -1,0 +1,8 @@
+{
+  "name": "Dynamic Demand",
+  "langar": {"id": 1, "x": 67.0011, "y": 24.8607, "capacity": 500, "cooking_time_per_meal": 0.5, "operating_hours": 24},
+  "recipients": [
+    {"id":"D1","x":24.86,"y":67.01,"income_level":2,"family_size":3,"urgency_score":4,"location":"Karachi","arrival_time_min":0},
+    {"id":"D2","x":24.87,"y":67.02,"income_level":1,"family_size":2,"urgency_score":9,"location":"Karachi","arrival_time_min":30}
+  ]
+}

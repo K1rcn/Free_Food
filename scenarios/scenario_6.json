@@ -1,0 +1,333 @@
+{
+  "name": "Food Shortage",
+  "langar": {
+    "id": 0,
+    "x": 10,
+    "y": 10,
+    "capacity": 80,
+    "cooking_time_per_meal": 5,
+    "operating_hours": 4
+  },
+  "recipients": [
+    {
+      "id": 0,
+      "x": 9,
+      "y": 15,
+      "income_level": 2,
+      "family_size": 5,
+      "urgency_score": 7
+    },
+    {
+      "id": 1,
+      "x": 1,
+      "y": 2,
+      "income_level": 2,
+      "family_size": 7,
+      "urgency_score": 5
+    },
+    {
+      "id": 2,
+      "x": 6,
+      "y": 11,
+      "income_level": 1,
+      "family_size": 4,
+      "urgency_score": 8
+    },
+    {
+      "id": 3,
+      "x": 16,
+      "y": 11,
+      "income_level": 3,
+      "family_size": 4,
+      "urgency_score": 6
+    },
+    {
+      "id": 4,
+      "x": 3,
+      "y": 15,
+      "income_level": 2,
+      "family_size": 4,
+      "urgency_score": 5
+    },
+    {
+      "id": 5,
+      "x": 8,
+      "y": 13,
+      "income_level": 4,
+      "family_size": 4,
+      "urgency_score": 10
+    },
+    {
+      "id": 6,
+      "x": 7,
+      "y": 10,
+      "income_level": 3,
+      "family_size": 2,
+      "urgency_score": 8
+    },
+    {
+      "id": 7,
+      "x": 8,
+      "y": 8,
+      "income_level": 2,
+      "family_size": 3,
+      "urgency_score": 9
+    },
+    {
+      "id": 8,
+      "x": 20,
+      "y": 8,
+      "income_level": 4,
+      "family_size": 5,
+      "urgency_score": 9
+    },
+    {
+      "id": 9,
+      "x": 18,
+      "y": 20,
+      "income_level": 1,
+      "family_size": 5,
+      "urgency_score": 8
+    },
+    {
+      "id": 10,
+      "x": 10,
+      "y": 18,
+      "income_level": 3,
+      "family_size": 2,
+      "urgency_score": 8
+    },
+    {
+      "id": 11,
+      "x": 15,
+      "y": 0,
+      "income_level": 2,
+      "family_size": 5,
+      "urgency_score": 10
+    },
+    {
+      "id": 12,
+      "x": 19,
+      "y": 5,
+      "income_level": 3,
+      "family_size": 2,
+      "urgency_score": 9
+    },
+    {
+      "id": 13,
+      "x": 19,
+      "y": 3,
+      "income_level": 3,
+      "family_size": 7,
+      "urgency_score": 8
+    },
+    {
+      "id": 14,
+      "x": 2,
+      "y": 1,
+      "income_level": 3,
+      "family_size": 6,
+      "urgency_score": 8
+    },
+    {
+      "id": 15,
+      "x": 1,
+      "y": 19,
+      "income_level": 3,
+      "family_size": 3,
+      "urgency_score": 10
+    },
+    {
+      "id": 16,
+      "x": 15,
+      "y": 6,
+      "income_level": 4,
+      "family_size": 3,
+      "urgency_score": 9
+    },
+    {
+      "id": 17,
+      "x": 18,
+      "y": 4,
+      "income_level": 2,
+      "family_size": 2,
+      "urgency_score": 8
+    },
+    {
+      "id": 18,
+      "x": 19,
+      "y": 19,
+      "income_level": 4,
+      "family_size": 5,
+      "urgency_score": 9
+    },
+    {
+      "id": 19,
+      "x": 8,
+      "y": 2,
+      "income_level": 3,
+      "family_size": 3,
+      "urgency_score": 5
+    },
+    {
+      "id": 20,
+      "x": 10,
+      "y": 6,
+      "income_level": 1,
+      "family_size": 5,
+      "urgency_score": 8
+    },
+    {
+      "id": 21,
+      "x": 4,
+      "y": 12,
+      "income_level": 4,
+      "family_size": 5,
+      "urgency_score": 5
+    },
+    {
+      "id": 22,
+      "x": 14,
+      "y": 12,
+      "income_level": 3,
+      "family_size": 6,
+      "urgency_score": 7
+    },
+    {
+      "id": 23,
+      "x": 17,
+      "y": 7,
+      "income_level": 3,
+      "family_size": 2,
+      "urgency_score": 8
+    },
+    {
+      "id": 24,
+      "x": 11,
+      "y": 6,
+      "income_level": 4,
+      "family_size": 5,
+      "urgency_score": 6
+    },
+    {
+      "id": 25,
+      "x": 19,
+      "y": 8,
+      "income_level": 1,
+      "family_size": 3,
+      "urgency_score": 6
+    },
+    {
+      "id": 26,
+      "x": 0,
+      "y": 8,
+      "income_level": 2,
+      "family_size": 5,
+      "urgency_score": 6
+    },
+    {
+      "id": 27,
+      "x": 19,
+      "y": 5,
+      "income_level": 2,
+      "family_size": 4,
+      "urgency_score": 10
+    },
+    {
+      "id": 28,
+      "x": 5,
+      "y": 15,
+      "income_level": 4,
+      "family_size": 6,
+      "urgency_score": 10
+    },
+    {
+      "id": 29,
+      "x": 19,
+      "y": 17,
+      "income_level": 3,
+      "family_size": 4,
+      "urgency_score": 10
+    },
+    {
+      "id": 30,
+      "x": 1,
+      "y": 0,
+      "income_level": 1,
+      "family_size": 6,
+      "urgency_score": 9
+    },
+    {
+      "id": 31,
+      "x": 5,
+      "y": 20,
+      "income_level": 1,
+      "family_size": 2,
+      "urgency_score": 6
+    },
+    {
+      "id": 32,
+      "x": 14,
+      "y": 12,
+      "income_level": 2,
+      "family_size": 6,
+      "urgency_score": 9
+    },
+    {
+      "id": 33,
+      "x": 6,
+      "y": 3,
+      "income_level": 3,
+      "family_size": 5,
+      "urgency_score": 8
+    },
+    {
+      "id": 34,
+      "x": 17,
+      "y": 11,
+      "income_level": 4,
+      "family_size": 2,
+      "urgency_score": 8
+    },
+    {
+      "id": 35,
+      "x": 6,
+      "y": 11,
+      "income_level": 4,
+      "family_size": 2,
+      "urgency_score": 10
+    },
+    {
+      "id": 36,
+      "x": 15,
+      "y": 13,
+      "income_level": 4,
+      "family_size": 6,
+      "urgency_score": 8
+    },
+    {
+      "id": 37,
+      "x": 17,
+      "y": 20,
+      "income_level": 1,
+      "family_size": 4,
+      "urgency_score": 7
+    },
+    {
+      "id": 38,
+      "x": 16,
+      "y": 1,
+      "income_level": 4,
+      "family_size": 2,
+      "urgency_score": 8
+    },
+    {
+      "id": 39,
+      "x": 17,
+      "y": 20,
+      "income_level": 3,
+      "family_size": 2,
+      "urgency_score": 8
+    }
+  ]
+}

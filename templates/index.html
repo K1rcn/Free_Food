@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LANGAR - Food Distribution</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: #fbfcfd; /* very light neutral */
+            color: #0f1724;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Primary: teal */
+        .navbar {
+            background: #0ea5a4; /* teal */
+            padding: 1rem 2rem;
+            color: #ffffff;
+            box-shadow: 0 1px 0 rgba(14,165,164,0.06);
+        }
+
+        .navbar h1 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            flex: 1;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 1.5rem;
+            border: 1px solid #e6e9ee;
+            box-shadow: 0 4px 12px rgba(16,24,40,0.04);
+            animation: slideIn 0.25s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Headings use a contrasting purple for visual interest */
+        .card h2 {
+            color: #7c3aed; /* purple */
+            margin-bottom: 1rem;
+            font-size: 1.125rem;
+            font-weight: 600;
+            padding-bottom: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .menu-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .menu-item {
+            background: #fff;
+            border: 1px solid #e6e9ee;
+            padding: 0.8rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.18s ease-in-out;
+            flex: 1;
+            min-width: 150px;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu-item:hover {
+            background: #fbfdff;
+            border-color: #d7e6fb;
+        }
+
+        /* Selected menu uses coral accent */
+        .menu-item.selected {
+            background: #ff6b6b; /* coral */
+            color: #fff;
+            border-color: #ff6b6b;
+        }
+
+        .menu-item .name {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .menu-item .price {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        .algorithm-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .algo-btn {
+            background: #fff;
+            border: 1px solid #e6e9ee;
+            padding: 0.9rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            text-align: center;
+            font-size: 0.95rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .algo-btn:hover {
+            background: #fbfdff;
+            border-color: #d7e6fb;
+        }
+
+        /* Selected algorithm uses purple to match headings */
+        .algo-btn.selected {
+            background: #7c3aed; /* purple */
+            color: #fff;
+            border-color: #7c3aed;
+        }
+
+        .algo-desc {
+            font-size: 0.75rem;
+            opacity: 0.7;
+            margin-top: 0.3rem;
+            display: none;
+        }
+
+        .algo-btn.selected .algo-desc {
+            display: block;
+            opacity: 0.9;
+        }
+
+        .params {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .param-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .param-row input {
+            flex: 1;
+        }
+
+        .param-value {
+            background: #f0f0f0;
+            padding: 0.5rem 0.8rem;
+            border-radius: 4px;
+            min-width: 50px;
+            text-align: center;
+            font-weight: 500;
+            color: #0ea5a4; /* teal */
+        }
+
+        .buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: #0ea5a4; /* teal */
+            color: white;
+            box-shadow: 0 6px 18px rgba(14,165,164,0.10);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 24px rgba(14,165,164,0.12);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+            border: 2px solid #ddd;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .scenarios-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .scenario-item {
+            background: #f5f7fb;
+            border-left: 4px solid #7c3aed; /* purple */
+            padding: 1rem;
+            margin-bottom: 0.8rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .scenario-item:hover {
+            background: #ffffff;
+            transform: translateX(4px);
+        }
+
+        .scenario-item .name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.3rem;
+        }
+
+        .scenario-item .file {
+            font-size: 0.8rem;
+            color: #999;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            color: white;
+            margin: 2rem 0;
+        }
+
+        .spinner {
+            border: 3px solid rgba(15,23,36,0.06);
+            border-top: 3px solid #0ea5a4; /* teal */
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .algorithm-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .params {
+                grid-template-columns: 1fr;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>LANGAR Food Distribution</h1>
+    </div>
+
+    <div class="container">
+        <div class="grid">
+            <!-- Scenario Selection -->
+            <div class="card">
+                <h2>Select Scenario</h2>
+                <div class="form-group">
+                    <label for="scenario-select">Available Scenarios:</label>
+                    <select id="scenario-select" onchange="loadScenario()">
+                        <option value="">-- Choose a scenario --</option>
+                        {% for scenario in scenarios %}
+                        <option value="{{ scenario.file }}">{{ scenario.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="scenarios-list" id="scenarios-list"></div>
+            </div>
+
+            <!-- Menu Selection -->
+            <div class="card">
+                <h2>Select Menu</h2>
+                <div id="menu-container">
+                    <p style="color: #999; text-align: center;">Load a scenario first</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Algorithm & Parameters -->
+        <div class="card">
+            <h2>Algorithm & Parameters</h2>
+            
+            <div class="form-group">
+                <label>Select Algorithm:</label>
+                <div class="algorithm-grid">
+                    <button class="algo-btn" data-algo="UCS" onclick="selectAlgorithm(this, 'UCS')">
+                        <span>UCS</span>
+                        <div class="algo-desc">Minimize distance</div>
+                    </button>
+                    <button class="algo-btn" data-algo="Minimax" onclick="selectAlgorithm(this, 'Minimax')">
+                        <span>Minimax</span>
+                        <div class="algo-desc">Minimize wastage</div>
+                    </button>
+                    <button class="algo-btn" data-algo="AStar" onclick="selectAlgorithm(this, 'AStar')">
+                        <span>A* Search</span>
+                        <div class="algo-desc">Informed search</div>
+                    </button>
+                    <button class="algo-btn" data-algo="GA" onclick="selectAlgorithm(this, 'GA')">
+                        <span>Genetic Algo</span>
+                        <div class="algo-desc">Evolutionary</div>
+                    </button>
+                    <button class="algo-btn" data-algo="HillClimb" onclick="selectAlgorithm(this, 'HillClimb')">
+                        <span>Hill Climb</span>
+                        <div class="algo-desc">Local search</div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Parameters:</label>
+                <div class="params">
+                    <div class="param-row">
+                        <label style="width: 150px;">Meals/Person:</label>
+                        <input type="range" id="meals" min="1" max="5" value="1" oninput="updateParams()">
+                        <span class="param-value" id="meals-val">1</span>
+                    </div>
+                    <div class="param-row">
+                        <label style="width: 150px;">Spoilage Rate (%):</label>
+                        <input type="range" id="spoilage" min="0" max="20" step="1" value="5" oninput="updateParams()">
+                        <span class="param-value" id="spoilage-val">5</span>%/hour
+                    </div>
+                    <div class="param-row">
+                        <label style="width: 150px;">Speed (km/h):</label>
+                        <input type="range" id="speed" min="10" max="100" value="40" oninput="updateParams()">
+                        <span class="param-value" id="speed-val">40</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="card">
+            <div class="buttons">
+                <button class="btn btn-primary" onclick="runDelivery()" id="run-btn">Run Delivery</button>
+                <a id="view-results-btn" class="btn btn-secondary" href="/results" role="button">View Results</a>
+            </div>
+        </div>
+
+        <!-- Loading Indicator -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Running delivery simulation...</p>
+        </div>
+    </div>
+
+    <script>
+        let selectedScenario = null;
+        let selectedAlgorithm = null; // default to null so UI auto-selects the first algorithm button
+        let selectedMenu = null;
+        let scenarioData = null;
+
+        async function loadScenario() {
+            const select = document.getElementById('scenario-select');
+            selectedScenario = select.value;
+            
+            if (!selectedScenario) {
+                document.getElementById('menu-container').innerHTML = '<p style="color: #999; text-align: center;">Load a scenario first</p>';
+                return;
+            }
+
+            try {
+                const response = await fetch(`/scenario/json/${selectedScenario}`);
+                scenarioData = await response.json();
+                
+                // Build menu from scenario if provided, otherwise choose sensible Pakistani defaults
+                let menus = [];
+                if (scenarioData && Array.isArray(scenarioData.menu) && scenarioData.menu.length) {
+                    // Scenario defines explicit menu items
+                    menus = scenarioData.menu.map(m => ({ name: m.name, price: m.price || 0, day: m.day || m.name }));
+                } else {
+                    // Choose sensible defaults based on scenario name or filename
+                    const fname = (selectedScenario || '').toLowerCase();
+                    const sname = (scenarioData && scenarioData.name) ? scenarioData.name.toLowerCase() : '';
+                    if (fname.includes('ramadan') || sname.includes('ramadan') || fname.includes('peak')) {
+                        menus = [
+                            { name: 'Iftar Platter (Biryani + Salad)', price: 180, day: 'Iftar' },
+                            { name: 'Fruit Pack (Dates + Fruit)', price: 60, day: 'Fruit' },
+                            { name: 'Chana Chaat Box', price: 90, day: 'Chana Chaat' }
+                        ];
+                    } else if (fname.includes('normal') || sname.includes('normal')) {
+                        menus = [
+                            { name: 'Biryani (Chicken)', price: 120, day: 'Biryani' },
+                            { name: 'Dal Chawal', price: 70, day: 'Dal' },
+                            { name: 'Mixed Vegetable + Roti', price: 60, day: 'Veg' }
+                        ];
+                    } else if (fname.includes('peak') || sname.includes('peak')) {
+                        menus = [
+                            { name: 'Large Biryani Family Pack', price: 250, day: 'Family Biryani' },
+                            { name: 'Kabuli Rice + Chicken', price: 200, day: 'Kabuli' },
+                            { name: 'Kebabs + Naan', price: 180, day: 'Kebab' }
+                        ];
+                    } else {
+                        menus = [
+                            { name: 'Standard Meal (Rice + Protein)', price: 100, day: 'Standard' },
+                            { name: 'Light Meal (Roti + Curry)', price: 75, day: 'Light' },
+                            { name: 'Vegetarian Meal', price: 65, day: 'Veg' }
+                        ];
+                    }
+                }
+
+                const container = document.getElementById('menu-container');
+                const html = menus.map((item, idx) => `
+                    <div class="menu-item" data-day="${item.day}" onclick="selectMenu(this, ${idx}, '${item.day}')">
+                        <span class="name">${item.name}</span>
+                        <span class="price">Rs ${item.price}</span>
+                    </div>
+                `).join('');
+                container.innerHTML = html;
+                
+             } catch (error) {
+                 console.error('Error loading scenario:', error);
+                 alert('Error loading scenario');
+             }
+         }
+
+        // Updated to receive the clicked element to avoid relying on global event
+        function selectMenu(el, idx, day) {
+            document.querySelectorAll('.menu-item').forEach(node => node.classList.remove('selected'));
+            try { el.classList.add('selected'); } catch (e) { /* ignore */ }
+            selectedMenu = { idx, day };
+        }
+
+        function selectAlgorithm(el, algo) {
+            // Support being called as selectAlgorithm(this, 'Algo')
+            if (typeof algo === 'undefined') {
+                // called with single argument (legacy), try to recover
+                algo = (el && el.toString) ? el.toString() : el;
+                el = null;
+            }
+            selectedAlgorithm = algo;
+            document.querySelectorAll('.algo-btn').forEach(btn => btn.classList.remove('selected'));
+            if (el && el.classList) {
+                el.classList.add('selected');
+            } else {
+                // fallback: find button by matching algorithm name
+                const btn = Array.from(document.querySelectorAll('.algo-btn')).find(b => b.textContent.trim().toLowerCase().startsWith(String(algo).toLowerCase()));
+                if (btn) btn.classList.add('selected');
+            }
+        }
+
+        function updateParams() {
+            document.getElementById('meals-val').textContent = document.getElementById('meals').value;
+            document.getElementById('spoilage-val').textContent = document.getElementById('spoilage').value;
+            document.getElementById('speed-val').textContent = document.getElementById('speed').value;
+        }
+
+        async function runDelivery() {
+            if (!selectedScenario) {
+                alert('Please select a scenario');
+                return;
+            }
+
+            if (!selectedAlgorithm) {
+                alert('Please select an algorithm');
+                return;
+            }
+
+            // Show loading
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('run-btn').disabled = true;
+
+            try {
+                const payload = {
+                    scenario: selectedScenario,
+                    algorithm: selectedAlgorithm,
+                    meals: parseInt(document.getElementById('meals').value) || 1,
+                    spoilage: parseFloat(document.getElementById('spoilage').value) || 0.1,
+                    speed_kmph: parseFloat(document.getElementById('speed').value) || 40
+                };
+
+                const response = await fetch('/run', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to run delivery');
+                }
+
+                const result = await response.json();
+                showDeliveryVisualization([result], scenarioData);
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('run-btn').disabled = false;
+
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error running delivery: ' + error.message);
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('run-btn').disabled = false;
+            }
+        }
+
+        function showDeliveryVisualization(events, scenarioData) {
+            // Create a visualization window with grid map
+            const lastEvent = events[events.length - 1];
+            const langar = scenarioData.langar;
+            const recipients = scenarioData.recipients;
+            
+            // Calculate map bounds
+            const allPoints = [langar, ...recipients];
+            const xs = allPoints.map(p => p.x);
+            const ys = allPoints.map(p => p.y);
+            const minX = Math.min(...xs) - 2;
+            const maxX = Math.max(...xs) + 2;
+            const minY = Math.min(...ys) - 2;
+            const maxY = Math.max(...ys) + 2;
+            // Create grid map SVG
+            const mapWidth = 400;
+            const mapHeight = 400;
+            const padding = 40; // leave space for markers/labels
+            let range = Math.max(maxX - minX, maxY - minY);
+            if (!isFinite(range) || range <= 0) range = 10; // fallback
+            const scale = (Math.min(mapWidth, mapHeight) - padding) / range;
+
+            function toSvgX(x) {
+                return ((x - minX) * scale) + (padding/2);
+            }
+
+            function toSvgY(y) {
+                return mapHeight - ((y - minY) * scale) - (padding/2);
+            }
+
+            let svgContent = `
+                <svg viewBox="0 0 ${mapWidth} ${mapHeight}" width="400" height="400" style="border: 2px solid #ddd; border-radius: 8px; background: #fafafa;">
+                    <!-- Grid -->
+                    <defs>
+                        <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#e0e0e0" stroke-width="0.5"/>
+                        </pattern>
+                    </defs>
+                    <rect width="100%" height="100%" fill="url(#grid)" />
+            `;
+            
+            // Draw langar (kitchen)
+            const langarX = toSvgX(langar.x);
+            const langarY = toSvgY(langar.y);
+            svgContent += `
+                <circle cx="${langarX}" cy="${langarY}" r="12" fill="#0ea5a4" stroke="white" stroke-width="2" />
+                <text x="${langarX}" y="${langarY}" text-anchor="middle" dy="0.3em" fill="white" font-size="10" font-weight="bold">K</text>
+            `;
+
+            // Draw route if available
+            const route = (lastEvent.route_coords && lastEvent.route_coords.length) ? lastEvent.route_coords : null;
+
+            // Build a set of served recipient IDs (ensure numeric types)
+            const servedSet = new Set();
+            if (Array.isArray(lastEvent.served)) {
+                lastEvent.served.forEach(s => { try { servedSet.add(Number(s)); } catch(e){} });
+            } else if (Array.isArray(lastEvent.served_locations)) {
+                lastEvent.served_locations.forEach(sl => { if (sl.served) { try { servedSet.add(Number(sl.id)); } catch(e){} } });
+            }
+
+            if (route) {
+                // Ensure route coords are pairs [x,y]
+                const pts = route.map(p => {
+                    const x = Number(p[0]);
+                    const y = Number(p[1]);
+                    return `${toSvgX(x)},${toSvgY(y)}`;
+                }).join(' ');
+                if (pts) {
+                    svgContent += `<polyline points="${pts}" fill="none" stroke="#333" stroke-width="2" stroke-opacity="0.9" stroke-linecap="round" stroke-linejoin="round" />`;
+                    // draw small markers along route
+                    route.forEach(p => {
+                        const x = Number(p[0]);
+                        const y = Number(p[1]);
+                        svgContent += `<circle cx="${toSvgX(x)}" cy="${toSvgY(y)}" r="3" fill="#333" opacity="0.9" />`;
+                    });
+                }
+            }
+
+            // Draw recipients
+            recipients.forEach((r, idx) => {
+                const rx = toSvgX(Number(r.x));
+                const ry = toSvgY(Number(r.y));
+                const rid = Number(r.id);
+                const isServed = servedSet.has(rid);
+                svgContent += `
+                    <circle cx="${rx}" cy="${ry}" r="8" fill="${isServed ? '#4caf50' : '#ff9800'}" stroke="white" stroke-width="2" opacity="0.95" />
+                    <text x="${rx}" y="${ry + 14}" text-anchor="middle" font-size="9" fill="#333">ID:${rid}</text>
+                    <text x="${rx}" y="${ry + 26}" text-anchor="middle" font-size="8" fill="#666">FS:${r.family_size}</text>
+                `;
+            });
+
+            svgContent += `
+                </svg>
+                <div style="margin-top: 1rem; font-size: 0.85rem; display:flex; gap:1rem; flex-wrap:wrap; align-items:center;">
+                    <div style="display:flex;align-items:center;"><span style="display:inline-block;width:14px;height:14px;background:#0ea5a4;border-radius:50%;margin-right:0.5rem"></span>Kitchen</div>
+                    <div style="display:flex;align-items:center;"><span style="display:inline-block;width:14px;height:14px;background:#16a34a;border-radius:50%;margin-right:0.5rem"></span>Served</div>
+                    <div style="display:flex;align-items:center;"><span style="display:inline-block;width:14px;height:14px;background:#ff6b6b;border-radius:50%;margin-right:0.5rem"></span>Not Served</div>
+                    <div style="display:flex;align-items:center;"><span style="display:inline-block;width:14px;height:3px;background:#374151;margin-right:0.5rem"></span>Route</div>
+                </div>
+            `;
+
+            const overlayId = `delivery-overlay-${Date.now()}`;
+            const resultsHTML = `
+                <div id="${overlayId}" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 1000; display: flex; align-items: center; justify-content: center; overflow: auto;">
+                    <div style="background: white; border-radius: 12px; padding: 2rem; max-width: 820px; width: 94%; margin: 2rem auto;">
+                        <h2 style="color: #667eea; margin-bottom: 1.5rem;">Delivery Complete</h2>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 1.5rem;">
+                            <div>
+                                <h3 style="color: #333; font-size: 0.9rem; margin-bottom: 0.8rem;">Results</h3>
+                                <p style="margin-bottom: 0.5rem;"><strong>Algorithm:</strong> ${lastEvent.algorithm}</p>
+                                <p style="margin-bottom: 0.5rem;"><strong>Total Meals:</strong> ${lastEvent.total_meals}</p>
+                                <p style="margin-bottom: 0.5rem;"><strong>Cost:</strong> Rs ${(lastEvent.total_cost_pkr||0).toFixed(0)}</p>
+                                <p style="margin-bottom: 0.5rem;"><strong>Recipients Served:</strong> ${Array.isArray(lastEvent.served)? lastEvent.served.length : 0}/${recipients.length}</p>
+                                <p style="margin-bottom: 0.5rem;"><strong>Distance:</strong> ${(lastEvent.distance_km||0).toFixed(2)} km</p>
+                                <p style="margin-bottom: 0.5rem;"><strong>Wastage:</strong> ${(lastEvent.wastage_pct||0).toFixed(2)}%</p>
+                            </div>
+                            
+                            <div style="text-align: center;">
+                                ${svgContent}
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; gap: 1rem;">
+                            <button id="run-again-${overlayId}" style="flex: 1; padding: 0.8rem; background: #667eea; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600;">Run Again</button>
+                            <button id="close-${overlayId}" style="flex: 1; padding: 0.8rem; background: #f0f0f0; color: #333; border: none; border-radius: 6px; cursor: pointer; font-weight: 600;">Close</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.body.insertAdjacentHTML('beforeend', resultsHTML);
+            // Attach handlers
+            document.getElementById(`close-${overlayId}`).addEventListener('click', () => {
+                const el = document.getElementById(overlayId);
+                if (el) el.remove();
+            });
+            document.getElementById(`run-again-${overlayId}`).addEventListener('click', () => {
+                const el = document.getElementById(overlayId);
+                if (el) el.remove();
+                location.reload();
+            });
+        }
+
+        // Attach robust listeners so inline onclick failures don't break UI
+        try {
+            // Scenario select
+            const scenarioSelect = document.getElementById('scenario-select');
+            if (scenarioSelect) scenarioSelect.addEventListener('change', loadScenario);
+
+            // Algorithm buttons
+            document.querySelectorAll('.algo-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const algo = btn.getAttribute('data-algo') || btn.textContent.trim();
+                    selectAlgorithm(btn, algo);
+                });
+            });
+
+            // Menu container delegation
+            const menuContainer = document.getElementById('menu-container');
+            if (menuContainer) {
+                menuContainer.addEventListener('click', (e) => {
+                    const item = e.target.closest('.menu-item');
+                    if (item) {
+                        const idx = Array.from(menuContainer.querySelectorAll('.menu-item')).indexOf(item);
+                        const day = item.getAttribute('data-day') || item.textContent.trim().split('\n')[0];
+                        selectMenu(item, idx, day);
+                    }
+                });
+            }
+
+            console.log('UI listeners attached');
+            // Ensure View Results works via JS as well
+            const viewResultsBtn = document.getElementById('view-results-btn');
+            if (viewResultsBtn) viewResultsBtn.addEventListener('click', (e) => { /* allow normal navigation */ });
+         } catch (e) {
+             console.error('Failed to attach UI listeners', e);
+         }
+
+        // Initialize UI
+        updateParams();
+        const firstAlgoBtn = document.querySelector('.algo-btn');
+        if (firstAlgoBtn) firstAlgoBtn.click();
+
+        // If no scenario selected, auto-select the first available scenario (if any)
+        try {
+            const sel = document.getElementById('scenario-select');
+            if (sel && sel.options && sel.options.length > 1 && !sel.value) {
+                // choose the first real scenario option
+                sel.selectedIndex = 1;
+                loadScenario();
+            }
+        } catch (e) {
+            console.warn('Auto-load scenario failed', e);
+        }
+    </script>
+</body>
+</html>

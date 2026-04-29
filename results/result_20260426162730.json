@@ -1,0 +1,47 @@
+{
+  "scenario": "scenario_13.json",
+  "results": {
+    "timestamp": "2026-04-26T16:27:30.990495",
+    "algorithm": "AStar",
+    "total_meals": 0,
+    "total_cost_pkr": 0.0,
+    "avg_wait_mins_all": 7278.407101729631,
+    "avg_wait_mins_served": 0.0,
+    "wastage_pct": 100.0,
+    "distance_km": 4852.271401153087,
+    "nodes_expanded": 0,
+    "time_sec": 0.0,
+    "served": [],
+    "unserved": [
+      "N1"
+    ],
+    "log": [
+      {
+        "recipient": "N1",
+        "served": false,
+        "meals": 0,
+        "wait_mins": 7278.407101729631
+      }
+    ],
+    "route_coords": [
+      [
+        72.3571,
+        33.5651
+      ],
+      [
+        33.5651,
+        72.3571
+      ]
+    ],
+    "served_locations": [
+      {
+        "id": "N1",
+        "lat": 72.3571,
+        "lon": 33.5651,
+        "served": false,
+        "meals": 0,
+        "wait_mins": 7278.407101729631
+      }
+    ]
+  }
+}

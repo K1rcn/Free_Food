@@ -1,0 +1,8 @@
+{
+  "name": "Children Only Distribution",
+  "langar": {"id": 1, "x": 73.0479, "y": 33.6844, "capacity": 800, "cooking_time_per_meal": 0.5, "operating_hours": 24},
+  "recipients": [
+    {"id": "C1", "x": 33.6844, "y": 73.0479, "income_level": 1, "family_size": 3, "urgency_score": 8, "location": "Peshawar", "tags": ["children"]},
+    {"id": "C2", "x": 33.7, "y": 73.05, "income_level": 2, "family_size": 5, "urgency_score": 6, "location": "Peshawar", "tags": ["children"]}
+  ]
+}

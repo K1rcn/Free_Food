@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results - LANGAR</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 1rem 2rem;
+            color: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+
+        .navbar a {
+            float: right;
+            color: #667eea;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .navbar a:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 0.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th {
+            background: #f5f5f5;
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 2px solid #667eea;
+            font-weight: 600;
+            color: #333;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:hover {
+            background: #f9f9f9;
+        }
+
+        .result-name {
+            color: #667eea;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .result-name:hover {
+            text-decoration: underline;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-right: 0.5rem;
+        }
+
+        .tag-scenario {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .tag-algo {
+            background: #f3e5f5;
+            color: #7b1fa2;
+        }
+
+        .size {
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        .time {
+            color: #999;
+            font-size: 0.85rem;
+        }
+
+        .empty {
+            text-align: center;
+            color: #999;
+            padding: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 0.8rem 1.6rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-top: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 1rem auto;
+            }
+
+            table {
+                font-size: 0.9rem;
+            }
+
+            th, td {
+                padding: 0.5rem;
+            }
+
+            .result-name {
+                display: block;
+                margin-bottom: 0.5rem;
+            }
+
+            .tag {
+                display: block;
+                margin-bottom: 0.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>📊 Delivery Results</h1>
+        <a href="/">← Back Home</a>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <h2>Saved Results</h2>
+            
+            {% if results %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Result File</th>
+                            <th>Scenario</th>
+                            <th>Algorithm</th>
+                            <th>Timestamp</th>
+                            <th>Size</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for result in results %}
+                        <tr>
+                            <td><a class="result-name" href="#" onclick="viewResult('{{ result.name }}')">{{ result.name }}</a></td>
+                            <td><span class="tag tag-scenario">{{ result.scenario }}</span></td>
+                            <td><span class="tag tag-algo">{{ result.algorithm }}</span></td>
+                            <td><span class="time">{{ result.timestamp }}</span></td>
+                            <td><span class="size">{{ result.size }} KB</span></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <div class="empty">
+                    <p>No results yet. <a href="/" style="color: #667eea;">Run a delivery simulation</a> to create results.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        function viewResult(filename) {
+            alert('Detailed view for: ' + filename);
+            // TODO: Show detailed result view
+        }
+    </script>
+</body>
+</html>

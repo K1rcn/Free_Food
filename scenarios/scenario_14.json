@@ -1,0 +1,8 @@
+{
+  "name": "Multiple Langars",
+  "langar": [{"id": 1, "x": 67.0011, "y": 24.8607, "capacity": 1000}, {"id":2,"x":74.3587,"y":31.5497,"capacity":800}],
+  "recipients": [
+    {"id":"M1","x":24.86,"y":67.01,"income_level":2,"family_size":5,"urgency_score":6,"location":"Karachi"},
+    {"id":"M2","x":31.5497,"y":74.3587,"income_level":3,"family_size":4,"urgency_score":5,"location":"Multan"}
+  ]
+}

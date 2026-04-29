@@ -1,0 +1,15 @@
+{# templates/menu_day.html - simple menu partial #}
+{% if menus and menus|length > 0 %}
+<div class="menu-items">
+  {% for item in menus %}
+    <div class="menu-item" data-day="{{ item.day }}" onclick="selectMenu(this, {{ loop.index0 }}, '{{ item.day }}')">
+      <span class="name">{{ item.name }}</span>
+      <span class="price">Rs {{ item.price }}</span>
+    </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="menu-items">
+  <div style="color:#999; text-align:center; padding:1rem;">No menu defined for this scenario.</div>
+</div>
+{% endif %}

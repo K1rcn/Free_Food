@@ -1,0 +1,8 @@
+{
+  "name": "Elderly Disabled Priority",
+  "langar": {"id": 1, "x": 67.0011, "y": 24.8607, "capacity": 1000, "cooking_time_per_meal": 0.5, "operating_hours": 24},
+  "recipients": [
+    {"id": "R1", "x": 24.8615, "y": 67.0099, "income_level": 1, "family_size": 2, "urgency_score": 9, "location": "Karachi", "tags": ["elderly", "disabled"]},
+    {"id": "R2", "x": 24.8601, "y": 67.0100, "income_level": 2, "family_size": 4, "urgency_score": 5, "location": "Karachi"}
+  ]
+}
